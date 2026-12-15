@@ -15,6 +15,7 @@ export const routes = {
 
 // Slug de cada servicio por idioma (el id interno es el de data/services.js)
 export const serviceSlugs = {
+  training: { es: 'entrenamiento-de-modelos-ia', en: 'custom-ai-model-training' },
   automation: { es: 'automatizacion-de-procesos', en: 'process-automation' },
   sales: { es: 'automatizacion-de-ventas', en: 'sales-automation' },
   software: { es: 'desarrollo-de-software', en: 'software-development' },

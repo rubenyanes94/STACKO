@@ -14,7 +14,7 @@ const FORMSPREE_ID = import.meta.env.VITE_FORMSPREE_ID;
 const initialForm = { name: '', email: '', company: '', service: '', message: '' };
 
 const Contact = () => {
-  const { t, v, lang } = useCopy();
+  const { t, lang } = useCopy();
   const [form, setForm] = useState(initialForm);
   const [status, setStatus] = useState('idle'); // idle | sending | sent | error
   const [copied, setCopied] = useState(false);
@@ -67,7 +67,7 @@ const Contact = () => {
       <Container>
         <Row className="g-5">
           <Col lg={5}>
-            <div className="eyebrow">{v('contact.eyebrow')}</div>
+            <div className="eyebrow">{t('contact.eyebrow')}</div>
             <h2 className="heading-stk mb-4">{t('contact.title')}</h2>
             <p className="text-muted-stk mb-5">{t('contact.text')}</p>
 

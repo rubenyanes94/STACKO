@@ -3,8 +3,8 @@ import { Link, NavLink, useLocation } from 'react-router-dom';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faBars, faXmark } from '@fortawesome/free-solid-svg-icons';
 import { useCopy } from '../hooks/useCopy';
-import ThemeToggle from './ThemeToggle.jsx';
 import LanguageToggle from './LanguageToggle.jsx';
+import { getLenis } from '../lib/lenis';
 
 // `page`: página propia (NavLink marca la activa). `section`: ancla dentro de la home.
 const links = [
@@ -15,7 +15,7 @@ const links = [
 ];
 
 const Navbar = () => {
-  const { t, v, to, section } = useCopy();
+  const { t, to, section } = useCopy();
   const [menuOpen, setMenuOpen] = useState(false);
   const { pathname, hash } = useLocation();
 
@@ -24,6 +24,13 @@ const Navbar = () => {
 
   useEffect(() => {
     document.body.style.overflow = menuOpen ? 'hidden' : '';
+    // Lenis intercepta la rueda del ratón: se pausa mientras el menú está abierto
+    const lenis = getLenis();
+    if (lenis) (menuOpen ? lenis.stop() : lenis.start());
+    return () => {
+      document.body.style.overflow = '';
+      getLenis()?.start();
+    };
   }, [menuOpen]);
 
   const renderLinks = () =>
@@ -31,7 +38,7 @@ const Navbar = () => {
       const LinkComponent = link.page ? NavLink : Link;
       return (
         <LinkComponent key={link.key} to={link.page ? to(link.page) : section(link.section)} className="nav-link-stk">
-          {v(link.key)}
+          {t(link.key)}
         </LinkComponent>
       );
     });
@@ -41,17 +48,14 @@ const Navbar = () => {
       <nav className="nav-stk fixed-top d-flex align-items-center">
         <div className="container d-flex align-items-center justify-content-between">
           <Link to={to('home')} className="brand" aria-label="STACKO home">
-            STACKO<span className="brand-cursor" aria-hidden="true" />
+            STACKO<span className="brand-dot" aria-hidden="true" />
           </Link>
 
           <div className="d-none d-lg-flex align-items-center gap-4">
             {renderLinks()}
-            <div className="d-flex align-items-center gap-2">
-              <LanguageToggle />
-              <ThemeToggle />
-            </div>
+            <LanguageToggle />
             <Link to={section('contact')} className="btn-stk py-2 px-3">
-              {v('nav.cta')}
+              {t('nav.cta')}
             </Link>
           </div>
 
@@ -72,12 +76,11 @@ const Navbar = () => {
       </nav>
 
       {menuOpen && (
-        <div className="nav-mobile d-lg-none d-flex flex-column gap-4">
+        <div className="nav-mobile d-lg-none d-flex flex-column gap-4" data-lenis-prevent>
           {renderLinks()}
           <div className="pt-4 mt-2 d-flex flex-column gap-4" style={{ borderTop: '1px solid var(--border)' }}>
-            <ThemeToggle />
             <Link to={section('contact')} className="btn-stk">
-              {t('nav.cta.business')}
+              {t('nav.cta')}
             </Link>
           </div>
         </div>

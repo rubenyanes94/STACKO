@@ -12,7 +12,7 @@ import NotFound from './NotFound.jsx';
 
 const ProjectDetail = () => {
   const { slug } = useParams();
-  const { t, v, lang, isDevMode, to } = useCopy();
+  const { t, lang, to } = useCopy();
   const project = getProjectBySlug(slug, lang);
 
   if (!project) return <NotFound />;
@@ -27,16 +27,16 @@ const ProjectDetail = () => {
         <Container>
           <div className="mb-4">
             <Link to={to('projects')} className="link-arrow small border-0">
-              <FontAwesomeIcon icon={faArrowLeft} /> {v('detail.back')}
+              <FontAwesomeIcon icon={faArrowLeft} /> {t('detail.back')}
             </Link>
           </div>
           <div className="eyebrow">{category} · {project.year}</div>
           <h1 className="display-stk">{project.title}</h1>
-          <p className="lead-stk mb-4">{isDevMode ? tech.summary : business.summary}</p>
+          <p className="lead-stk mb-4">{business.summary}</p>
           <div className="d-flex flex-wrap gap-3">
             {links.live && (
               <a href={links.live} target="_blank" rel="noopener noreferrer" className="btn-stk">
-                {v('detail.live')} <FontAwesomeIcon icon={faArrowUpRightFromSquare} />
+                {t('detail.live')} <FontAwesomeIcon icon={faArrowUpRightFromSquare} />
               </a>
             )}
             {links.repo && (

@@ -6,9 +6,10 @@ import { faArrowRight } from '@fortawesome/free-solid-svg-icons';
 import { useCopy } from '../hooks/useCopy';
 import { site } from '../data/site';
 import Reveal from './Reveal.jsx';
+import SplitWords from './SplitWords.jsx';
 
 const AboutMe = () => {
-  const { t, v, section } = useCopy();
+  const { t, section } = useCopy();
   const manifesto = t('about.manifesto');
 
   return (
@@ -35,9 +36,9 @@ const AboutMe = () => {
 
           <Col lg={7}>
             <Reveal delay={0.1}>
-              <div className="eyebrow">{v('about.eyebrow')}</div>
-              <h2 className="heading-stk mb-4">{t('about.title')}</h2>
-              <p className="text-muted-stk mb-4" style={{ fontSize: '1.05rem' }}>{v('about.body')}</p>
+              <div className="eyebrow">{t('about.eyebrow')}</div>
+              <SplitWords className="heading-stk mb-4" text={t('about.title')} />
+              <p className="text-muted-stk mb-4" style={{ fontSize: '1.05rem' }}>{t('about.body')}</p>
               <p className="text-muted-stk mb-5" style={{ fontSize: '1.05rem' }}>{t('about.body2')}</p>
 
               <div className="d-grid gap-4 mb-5">

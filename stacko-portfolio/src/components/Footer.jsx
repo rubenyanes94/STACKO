@@ -8,7 +8,7 @@ import { projects } from '../data/projects';
 import { services } from '../data/services';
 
 const Footer = () => {
-  const { t, v, to, section } = useCopy();
+  const { t, to, section } = useCopy();
   const year = new Date().getFullYear();
 
   return (
@@ -17,14 +17,14 @@ const Footer = () => {
         <Row className="gy-5">
           <Col lg={3}>
             <Link to={to('home')} className="brand d-inline-block mb-3">
-              STACKO<span className="brand-cursor" aria-hidden="true" />
+              STACKO<span className="brand-dot" aria-hidden="true" />
             </Link>
             <p className="text-muted-stk mb-4" style={{ maxWidth: '22rem' }}>
               {t('site.tagline')}. {t('footer.description')}
             </p>
             <div className="d-flex align-items-center gap-2 small font-mono text-muted-stk">
               <span className="status-dot" />
-              {v('footer.status')}
+              {t('footer.status')}
             </div>
           </Col>
 
@@ -42,10 +42,10 @@ const Footer = () => {
           <Col xs={6} lg={2}>
             <div className="footer-title">{t('footer.company')}</div>
             <ul className="list-unstyled d-grid gap-2 m-0">
-              <li><Link to={to('projects')}>{t('nav.work.business')}</Link></li>
-              <li><Link to={to('agents')}>{t('nav.agents.business')}</Link></li>
-              <li><Link to={section('services')}>{t('nav.services.business')}</Link></li>
-              <li><Link to={section('about')}>{t('nav.about.business')}</Link></li>
+              <li><Link to={to('projects')}>{t('nav.work')}</Link></li>
+              <li><Link to={to('agents')}>{t('nav.agents')}</Link></li>
+              <li><Link to={section('services')}>{t('nav.services')}</Link></li>
+              <li><Link to={section('about')}>{t('nav.about')}</Link></li>
             </ul>
           </Col>
 

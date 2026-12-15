@@ -23,7 +23,7 @@ const useCaseIcons = [faComments, faHeadset, faBook, faFileInvoice, faCalendarCh
 const stack = ['Claude API', 'OpenAI API', 'NVIDIA', 'OpenClaw', 'Python', 'FastAPI', 'React', 'PostgreSQL', 'WhatsApp Business API'];
 
 const AiAgents = () => {
-  const { t, v, lang, isDevMode, to, section } = useCopy();
+  const { t, lang, to, section } = useCopy();
   const caseStudy = getProjectBySlug('aks-academy', lang);
   const [titleStart, titleOutline, titleEnd] = t('agents.title');
 
@@ -31,11 +31,11 @@ const AiAgents = () => {
     <>
       <section className="hero grid-bg" style={{ minHeight: '80vh' }}>
         <Container>
-          <div className="eyebrow">{v('agents.eyebrow')}</div>
+          <div className="eyebrow">{t('agents.eyebrow')}</div>
           <h1 className="display-stk" style={{ maxWidth: '56rem' }}>
             {titleStart}<span className="text-outline">{titleOutline}</span>{titleEnd}
           </h1>
-          <p className="lead-stk mb-5">{v('agents.lead')}</p>
+          <p className="lead-stk mb-5">{t('agents.lead')}</p>
           <div className="d-flex flex-wrap gap-3">
             <Link to={section('contact')} className="btn-stk">
               {t('agents.primary')} <FontAwesomeIcon icon={faArrowRight} />
@@ -69,7 +69,7 @@ const AiAgents = () => {
         <Container>
           <Row className="g-5">
             <Col lg={5}>
-              <div className="eyebrow">{v('agents.howEyebrow')}</div>
+              <div className="eyebrow">{t('agents.howEyebrow')}</div>
               <h2 className="heading-stk mb-4">{t('agents.howTitle')}</h2>
               <p className="text-muted-stk mb-4">{t('agents.howText')}</p>
               <div className="d-flex flex-wrap gap-2">
@@ -83,7 +83,7 @@ const AiAgents = () => {
                     <span className="process-number">0{idx + 1}</span>
                     <div>
                       <h3 className="h5 fw-bold mb-1">{step.title}</h3>
-                      <p className="text-muted-stk small mb-0">{isDevMode ? step.dev : step.business}</p>
+                      <p className="text-muted-stk small mb-0">{step.text}</p>
                     </div>
                   </div>
                 </Reveal>

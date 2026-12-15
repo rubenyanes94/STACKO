@@ -8,12 +8,12 @@ import ProjectCover from './ProjectCover.jsx';
 
 // `project` debe venir ya localizado (getProjects / getProjectBySlug). `large` = card horizontal destacada.
 const ProjectCard = ({ project, large = false }) => {
-  const { t, v, isDevMode, to } = useCopy();
+  const { t, to } = useCopy();
   const cardRef = useRef(null);
   const url = to('project', { slug: project.slug });
-  const summary = isDevMode ? project.tech.summary : project.business.summary;
-  const keyPoint = isDevMode ? project.tech.highlights[0] : project.business.outcomes[0];
-  const tags = isDevMode ? project.tech.stack : project.business.tags;
+  const { summary } = project.business;
+  const keyPoint = project.business.outcomes[0];
+  const tags = project.tech.stack;
 
   // El clip de preview solo se descarga y reproduce cuando el usuario muestra interés.
   const playPreview = () => cardRef.current?.querySelector('video')?.play().catch(() => {});
@@ -67,10 +67,10 @@ const ProjectCard = ({ project, large = false }) => {
 
         <div className="mt-auto d-flex align-items-center justify-content-between gap-3">
           <Link to={url} className="link-arrow small">
-            {v('card.cta')} <FontAwesomeIcon icon={faArrowRight} />
+            {t('card.cta')} <FontAwesomeIcon icon={faArrowRight} />
           </Link>
           <div className="d-flex gap-3 text-muted-stk">
-            {project.links.repo && isDevMode && (
+            {project.links.repo && (
               <a href={project.links.repo} target="_blank" rel="noopener noreferrer" aria-label={t('card.source', { title: project.title })} className="text-reset">
                 <FontAwesomeIcon icon={faGithub} />
               </a>

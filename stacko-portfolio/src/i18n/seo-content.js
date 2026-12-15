@@ -3,14 +3,14 @@
  * - `seo`: <title> y meta description de cada página (lo que aparece en Google). Títulos ≤ 60 caracteres,
  *   descripciones ≤ 155, con la palabra clave principal al inicio.
  * - `servicePages`: landing de cada servicio, una por intención de búsqueda
- *   (automatización de procesos, automatización de ventas, desarrollo de software, inteligencia de negocios).
+ *   (entrenamiento de modelos, automatización de procesos y de ventas, desarrollo de software, inteligencia de negocios).
  */
 export const seoContent = {
   es: {
     seo: {
       home: {
-        title: 'STACKO | Empresa de IA y Desarrollo de Software en Venezuela',
-        description: 'Agentes de IA, automatización de ventas y procesos, y desarrollo de software a la medida para empresas en Venezuela y Latinoamérica. Consulta gratis.',
+        title: 'STACKO | Agentes LLM y Modelos de IA para Empresas',
+        description: 'Empresa venezolana de inteligencia artificial: agentes LLM y entrenamiento de modelos adaptados a tu empresa, para Venezuela y Latinoamérica. Consulta gratis.',
       },
       projects: {
         title: 'Proyectos de IA y software: casos de éxito | STACKO',
@@ -22,6 +22,10 @@ export const seoContent = {
         description: 'Agentes de inteligencia artificial a la medida que venden, atienden clientes por WhatsApp y automatizan operaciones 24/7. Hechos en Venezuela.',
       },
       services: {
+        training: {
+          title: 'Entrenamiento de modelos de IA a la medida | STACKO',
+          description: 'Ajustamos modelos de IA preentrenados con los datos de tu empresa para que respondan como un experto de tu sector. Fine-tuning, RAG y evaluaciones.',
+        },
         automation: {
           title: 'Automatización de procesos con IA en Venezuela | STACKO',
           description: 'Automatiza facturación, reportes, carga de datos y flujos internos con inteligencia artificial. Recupera horas de trabajo y escala sin contratar más.',
@@ -40,7 +44,7 @@ export const seoContent = {
         },
       },
       notFound: { title: 'Página no encontrada | STACKO' },
-      organization: 'Empresa venezolana especializada en inteligencia artificial: agentes de IA, automatización de ventas y procesos, y desarrollo de software a la medida.',
+      organization: 'Empresa venezolana especializada en inteligencia artificial: agentes LLM y entrenamiento de modelos adaptados a cada empresa, automatización y desarrollo de software.',
       breadcrumbs: { home: 'Inicio', projects: 'Proyectos', services: 'Servicios', agents: 'Agentes de IA' },
       languageBanner: 'Esta página también está disponible en español.',
       languageSwitch: 'Ver en español',
@@ -56,6 +60,39 @@ export const seoContent = {
       secondary: 'Ver proyectos',
     },
     servicePages: {
+      training: {
+        eyebrow: 'Entrenamiento de modelos',
+        title: ['Modelos de IA ', 'entrenados', ' con el conocimiento de tu empresa.'],
+        lead: 'Partimos de modelos preentrenados de última generación y los adaptamos con tus documentos, productos y conversaciones reales. El resultado: una IA que entiende tu sector, usa tu vocabulario y responde con la precisión de tu mejor experto.',
+        problemsTitle: '¿Te suena familiar?',
+        problems: [
+          'Probaste ChatGPT u otra IA genérica y sus respuestas no encajan con tu negocio.',
+          'El conocimiento clave de tu empresa vive en documentos y en la cabeza de pocas personas.',
+          'Te preocupa que la IA invente respuestas sobre tus productos o políticas.',
+        ],
+        benefitsTitle: 'Lo que gana tu empresa',
+        benefits: [
+          { title: 'Habla tu idioma', text: 'El modelo aprende tu vocabulario, tus productos y el tono de tu marca.' },
+          { title: 'Más precisión', text: 'Respuestas basadas en tus datos, con menos errores e invenciones.' },
+          { title: 'Tus datos, protegidos', text: 'Tu información se usa solo para tu modelo, con controles de acceso.' },
+          { title: 'Listo para tus agentes', text: 'El mismo modelo alimenta tus agentes de ventas, atención y operaciones.' },
+        ],
+        deliverablesTitle: 'Qué incluye',
+        deliverables: [
+          'Diagnóstico de casos de uso y de tus datos',
+          'Preparación y limpieza de datos de entrenamiento',
+          'Ajuste fino (fine-tuning) de modelos preentrenados',
+          'Recuperación sobre tus documentos (RAG)',
+          'Evaluaciones con casos reales de tu negocio',
+          'Despliegue e integración con tus agentes y sistemas',
+        ],
+        faqs: [
+          { q: '¿Qué significa entrenar un modelo para mi empresa?', a: 'Tomamos un modelo de IA ya preentrenado (como los de Anthropic, OpenAI o modelos abiertos) y lo ajustamos con información de tu negocio para que responda como alguien que conoce tu sector. No hace falta entrenar un modelo desde cero.' },
+          { q: '¿Cuántos datos necesito?', a: 'Menos de los que crees. Con manuales, catálogos, preguntas frecuentes y un histórico de conversaciones ya se logran mejoras claras. En el diagnóstico evaluamos lo que tienes y qué conviene más: ajuste fino, RAG o ambos.' },
+          { q: '¿Mis datos quedan seguros?', a: 'Sí. Tus datos se usan solo para tu modelo, aplicamos controles de acceso y trabajamos con proveedores que no entrenan sus modelos con tu información.' },
+        ],
+        cta: 'Entrenemos una IA que conozca tu negocio.',
+      },
       automation: {
         eyebrow: 'Automatización de procesos',
         title: ['Automatización de procesos ', 'con IA', ' para crecer sin contratar más.'],
@@ -194,8 +231,8 @@ export const seoContent = {
   en: {
     seo: {
       home: {
-        title: 'STACKO | AI & Software Development Company in Venezuela',
-        description: 'AI agents, sales and process automation, and custom software development for companies in Venezuela, Latin America and worldwide. Free consultation.',
+        title: 'STACKO | LLM Agents & Custom AI Models for Business',
+        description: 'Venezuelan AI company: LLM agents and custom model training adapted to your business, for Latin America and worldwide. Free consultation.',
       },
       projects: {
         title: 'AI & Software Projects: Case Studies | STACKO',
@@ -207,6 +244,10 @@ export const seoContent = {
         description: 'Custom AI agents that sell, support customers on WhatsApp and automate operations 24/7. Built by STACKO.',
       },
       services: {
+        training: {
+          title: 'Custom AI Model Training for Businesses | STACKO',
+          description: 'We fine-tune pretrained AI models on your company’s data so they answer like an expert in your industry. Fine-tuning, RAG and evals.',
+        },
         automation: {
           title: 'AI Process Automation for Businesses | STACKO',
           description: 'Automate invoicing, reporting, data entry and internal workflows with AI. Win back hours of work and scale without hiring.',
@@ -225,7 +266,7 @@ export const seoContent = {
         },
       },
       notFound: { title: 'Page not found | STACKO' },
-      organization: 'Venezuelan company specialized in artificial intelligence: AI agents, sales and process automation, and custom software development.',
+      organization: 'Venezuelan company specialized in artificial intelligence: LLM agents and model training adapted to each business, automation and software development.',
       breadcrumbs: { home: 'Home', projects: 'Projects', services: 'Services', agents: 'AI Agents' },
       languageBanner: 'This page is also available in English.',
       languageSwitch: 'View in English',
@@ -241,6 +282,39 @@ export const seoContent = {
       secondary: 'See our work',
     },
     servicePages: {
+      training: {
+        eyebrow: 'Model training',
+        title: ['AI models ', 'trained', ' on your company’s knowledge.'],
+        lead: 'We start from state-of-the-art pretrained models and adapt them with your documents, products and real conversations. The result: an AI that understands your industry, uses your vocabulary and answers with the precision of your best expert.',
+        problemsTitle: 'Sound familiar?',
+        problems: [
+          'You tried ChatGPT or another generic AI and its answers don’t fit your business.',
+          'Your company’s key knowledge lives in documents and in a few people’s heads.',
+          'You worry the AI will make up answers about your products or policies.',
+        ],
+        benefitsTitle: 'What your company gains',
+        benefits: [
+          { title: 'Speaks your language', text: 'The model learns your vocabulary, your products and your brand’s tone.' },
+          { title: 'More accuracy', text: 'Answers grounded in your data, with fewer mistakes and made-up facts.' },
+          { title: 'Your data, protected', text: 'Your information is only used for your model, behind access controls.' },
+          { title: 'Ready for your agents', text: 'The same model powers your sales, support and operations agents.' },
+        ],
+        deliverablesTitle: 'What’s included',
+        deliverables: [
+          'Assessment of use cases and your data',
+          'Training data preparation and cleanup',
+          'Fine-tuning of pretrained models',
+          'Retrieval over your documents (RAG)',
+          'Evals on real cases from your business',
+          'Deployment and integration with your agents and systems',
+        ],
+        faqs: [
+          { q: 'What does training a model for my company mean?', a: 'We take an already pretrained AI model (such as those from Anthropic, OpenAI or open models) and adapt it with your business information so it answers like someone who knows your industry. There’s no need to train a model from scratch.' },
+          { q: 'How much data do I need?', a: 'Less than you think. Manuals, catalogs, FAQs and a history of conversations already bring clear improvements. In the assessment we review what you have and what fits best: fine-tuning, RAG or both.' },
+          { q: 'Is my data safe?', a: 'Yes. Your data is only used for your model, we apply access controls and work with providers that don’t train their models on your information.' },
+        ],
+        cta: 'Let’s train an AI that knows your business.',
+      },
       automation: {
         eyebrow: 'Process automation',
         title: ['Process automation ', 'with AI', ' to grow without hiring more.'],
