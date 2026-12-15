@@ -122,7 +122,7 @@ export const getHead = (pathname) => {
     title = t('seo.agents.title');
     description = t('seo.agents.description');
     schemas.push(
-      serviceSchema(t('agents.eyebrow.business'), description, lang),
+      serviceSchema(t('agents.eyebrow'), description, lang),
       faqPage(t('agents.faqs')),
       breadcrumbs([crumbHome, { name: t('seo.breadcrumbs.agents'), path: pathFor('agents', lang) }])
     );

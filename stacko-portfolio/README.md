@@ -25,7 +25,7 @@ src/
     translations.js ← todos los textos de la web en español e inglés
   pages/          ← Home, Projects, ProjectDetail (/projects/:slug), AiAgents, NotFound
   components/     ← secciones y piezas reutilizables
-  context/        ← vista DEV / BUSINESS e idioma ES / EN (ambos se recuerdan entre visitas)
+  context/        ← idioma ES / EN (se recuerda entre visitas)
   index.css       ← sistema de diseño (tokens por vista)
 ```
 

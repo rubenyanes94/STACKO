@@ -7,7 +7,7 @@ import Reveal from '../components/Reveal.jsx';
 import CtaBand from '../components/CtaBand.jsx';
 
 const Projects = () => {
-  const { t, v, lang } = useCopy();
+  const { t, lang } = useCopy();
   const [filter, setFilter] = useState('all');
 
   const projects = getProjects(lang);
@@ -19,9 +19,9 @@ const Projects = () => {
     <>
       <section className="grid-bg" style={{ paddingBlock: 'clamp(4rem, 9vw, 7rem) 3rem' }}>
         <Container>
-          <div className="eyebrow">{v('projects.eyebrow')}</div>
+          <div className="eyebrow">{t('projects.eyebrow')}</div>
           <h1 className="display-stk" style={{ maxWidth: '50rem' }}>{t('projects.title')}</h1>
-          <p className="lead-stk mb-5">{v('projects.lead')}</p>
+          <p className="lead-stk mb-5">{t('projects.lead')}</p>
 
           <div className="d-flex flex-wrap gap-2" role="group" aria-label={t('projects.filter')}>
             <button type="button" className="filter-chip" aria-pressed={filter === 'all'} onClick={() => setFilter('all')}>

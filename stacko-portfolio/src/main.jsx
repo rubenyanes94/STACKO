@@ -4,6 +4,7 @@ import { BrowserRouter } from 'react-router-dom'
 import { config } from '@fortawesome/fontawesome-svg-core'
 import '@fortawesome/fontawesome-svg-core/styles.css'
 import 'bootstrap/dist/css/bootstrap.min.css'
+import 'lenis/dist/lenis.css'
 import './index.css'
 import App from './App.jsx'
 
